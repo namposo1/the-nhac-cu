@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thẻ Nhạc Cụ</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #fbf5ea; color: #3b2418; }
+  header { background: #7a2e1d; color: #fff6e5; text-align: center; padding: 32px 16px; }
+  header p { margin: 0 0 8px; letter-spacing: 1px; }
+  header h1 { margin: 0; font-size: 1.8rem; }
+  main { max-width: 640px; margin: auto; padding: 20px 16px; }
+  .the { background: #fff; border: 2px solid #e3cfa8; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+  .the h2 { margin: 0 0 10px; font-size: 1.2rem; }
+  audio { width: 100%; }
+  .loi { color: #a33; font-size: .9rem; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <p id="Nhóm 4"></p>
+  <h1 id="Hãy lựa chọn loại nhạc cụ bạn muốn nghe."></h1>
+</header>
+<main>
+  <p>Chọn loại nhạc cụ bạn muốn nghe:</p>
+  <div id="danh-sach"></div>
+</main>
+
+<script>
+// ===== CHỈ CẦN SỬA PHẦN NÀY =====
+const TEN_NHOM = "Nhóm của bạn";
+const TIEU_DE = "Thẻ Nhạc Cụ – Chạm và Lắng Nghe";
+const NHAC_CU = [
+  { ten: "Đàn tranh", thuMuc: "dan-tranh" },
+  { ten: "Đàn bầu",   thuMuc: "dan-bau" },
+  { ten: "Sáo trúc",  thuMuc: "sao-truc" },
+  { ten: "Đàn nguyệt", thuMuc: "dan-nguyet" },
+  { ten: "Trống",     thuMuc: "trong" }
+];
+// ================================
+
+document.getElementById("ten-nhom").textContent = TEN_NHOM;
+document.getElementById("tieu-de").textContent = TIEU_DE;
+
+const danhSach = document.getElementById("danh-sach");
+NHAC_CU.forEach(nc => {
+  const the = document.createElement("section");
+  the.className = "the";
+  const h = document.createElement("h2");
+  h.textContent = "🎵 " + nc.ten;
+  const audio = document.createElement("audio");
+  audio.controls = true;
+  audio.preload = "metadata";
+  audio.src = "audio/" + nc.thuMuc + "/am-thanh.mp3";
+  const loi = document.createElement("p");
+  loi.className = "loi";
+  audio.addEventListener("error", () => loi.textContent = "Chưa có âm thanh cho nhạc cụ này.");
+  // Chỉ phát một đoạn tại một thời điểm
+  audio.addEventListener("play", () => {
+    document.querySelectorAll("audio").forEach(a => { if (a !== audio) a.pause(); });
+  });
+  the.append(h, audio, loi);
+  danhSach.append(the);
+});
+</script>
+</body>
+</html>
